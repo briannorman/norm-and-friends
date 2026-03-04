@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Norm and Friends 2026 - March Madness Bracket</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <h1>Norm and Friends 2026</h1>
+        <h2 class="site-subtitle">March Madness Bracket</h2>
+      </header>
+
+      <main>
+        <section class="card" id="intro">
+          <h2>Welcome</h2>
+          <p>
+            Thanks for joining the Norm and Friends 2026 bracket! Make sure
+            you get your <strong>$20</strong> in before the first tipoff so your
+            entry counts, and then sit back and enjoy the chaos. Good luck!
+          </p>
+
+          <h3>Entry &amp; Payment</h3>
+          <ul class="rules-list">
+            <li><strong>Entry fee:</strong> $20 per bracket (one bracket per person).</li>
+            <li><strong>Prize:</strong> Winner takes all.</li>
+            <li>
+              <strong>How to pay:</strong> Venmo
+              <a
+                href="http://venmo.com/briannorman"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="code"
+                >@briannorman</a
+              >
+              and
+              <span class="bracket-note"
+                >include your bracket name in the comment.</span
+              >
+            </li>
+            <li>
+              <strong>Deadline:</strong> Anyone who hasn&rsquo;t submitted
+              payment by 8:00 a.m. MT on March 17, 2026 will be removed from
+              the group.
+            </li>
+          </ul>
+        </section>
+
+        <section class="card" id="join">
+          <h2>Join the Bracket</h2>
+          <p>
+            We&rsquo;re running the pool through the
+            <strong>ESPN Tournament Challenge</strong> app. Copy the group
+            password below, then click &ldquo;Join Here&rdquo; to enter the
+            group.
+          </p>
+
+          <div class="details-list">
+            <div class="detail">
+              <span class="label">Group password</span>
+              <div class="password-row">
+                <span class="value code" id="group-password">supersecret</span>
+                <button
+                  class="copy-button"
+                  type="button"
+                  data-copy-target="group-password"
+                >
+                  Copy
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <a
+            class="primary-button"
+            href="https://fantasy.espn.com/tc/sharer?challengeId=277&amp;from=espn&amp;context=GROUP_INVITE&amp;edition=espn-en&amp;groupId=6522fe3d-af04-4e43-ae96-6ede2e1ca76f&amp;joinKey=9a618248-b64d-362d-95b3-00a07b00580b"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Join Here
+          </a>
+        </section>
+
+        <section class="card highlight" id="champ">
+          <h2>Last Year&rsquo;s Champ</h2>
+          <p>
+            Congrats to last year&rsquo;s winner,
+            <strong>Brie Meyer</strong>, who took home <strong>$820</strong>.
+          </p>
+          <p>Let&rsquo;s get the winner over <strong>$1,000</strong> this year!</p>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Good luck and enjoy the madness!</p>
+      </footer>
+    </div>
+    <script>
+      (function () {
+        const buttons = document.querySelectorAll("[data-copy-target]");
+        buttons.forEach((button) => {
+          button.addEventListener("click", async () => {
+            const targetId = button.getAttribute("data-copy-target");
+            const target = targetId
+              ? document.getElementById(targetId)
+              : null;
+            if (!target) return;
+
+            const text = (target.textContent || "").trim();
+            if (!text) return;
+
+            try {
+              await navigator.clipboard.writeText(text);
+              const originalLabel = button.textContent;
+              button.textContent = "Copied!";
+              button.disabled = true;
+              setTimeout(() => {
+                button.textContent = originalLabel || "Copy";
+                button.disabled = false;
+              }, 1500);
+            } catch (e) {
+              console.error("Failed to copy password", e);
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
+
